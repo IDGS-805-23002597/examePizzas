@@ -149,7 +149,24 @@
     </div>
     
     <div class="ventas-container text-center mt-3">
-        <h2>Ventas del día</h2>
+
+    <h3>Ventas del día</h3>
+
+    {% if ventas_dia %}
+
+        {% for venta in ventas_dia %}
+            <p>
+                {{ venta.nombre }} total ${{ venta.total }}
+            </p>
+        {% endfor %}
+
+        <br>
+
+        <h4>Ventas totales del día: ${{ total_dia }}</h4>
+
+    {% endif %}
+
+    </div>
         
         <form action="/buscar" method="post" class="d-inline-block">
             {{ form.csrf_token }}
