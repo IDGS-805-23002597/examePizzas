@@ -69,6 +69,9 @@
                     <label></label>
                     {{ macros.campo_form(form.telefono) }}
                 </div>
+                <div class="col-md-3">
+                    {{ macros.campo_form(form.fecha_pedido) }}
+    </div>
             </div>
             <div class="row mt-3">
                 <div class="col-md-6">
@@ -116,7 +119,12 @@
     </div>
     
     <div class="table-container">
-        <table class="table">
+
+<form action="/quitar" method="post" novalidate>
+{{ form.csrf_token }}
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<table class="table">
             <thead>
                 <tr>
                     <th>Tamaño</th>
@@ -128,6 +136,9 @@
             <tbody>
                 {% for pizza in pizzas %}
                 <tr>
+                    <td>
+                    <input type="radio" name="indice" value="{{ loop.index0 }}">
+                    </td>
                     <td>{{ pizza[0] }}</td>
                     <td>{{ pizza[1] }}</td>
                     <td>{{ pizza[2] }}</td>
@@ -136,10 +147,7 @@
                 {% endfor %}
             </tbody>
         </table>
-        <form action="/quitar" method="post" novalidate>
-            {{ form.csrf_token }}
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <button type="submit" class="btn">Quitar</button>
+        <button type="submit" class="btn">Eliminar seleccionada</button>
         </form>
         <form action="/terminar" method="post" novalidate>
             {{ form.csrf_token }}
@@ -148,39 +156,33 @@
         </form>
     </div>
     
-    <div class="ventas-container text-center mt-3">
+<div class="ventas-container text-center mt-3">
 
-    <h3>Ventas del día</h3>
+    <h5 class="text-start">Ventas del día</h5>
 
-    {% if ventas_dia %}
+    {% for venta in ventas_dia %}
+        <h2>
+            {{ venta.nombre }} &nbsp;&nbsp; total &nbsp; ${{ venta.total }}
+        </h2>
+    {% endfor %}
 
-        {% for venta in ventas_dia %}
-            <p>
-                {{ venta.nombre }} total ${{ venta.total }}
-            </p>
-        {% endfor %}
+    <br>
 
-        <br>
+    <h2>
+        Ventas totales del día: &nbsp; ${{ total_dia }}
+    </h2>
 
-        <h4>Ventas totales del día: ${{ total_dia }}</h4>
-
-    {% endif %}
-
-    </div>
+</div>
         
         <form action="/buscar" method="post" class="d-inline-block">
-            {{ form.csrf_token }}
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <label for="tipo_busqueda">Tipo de Búsqueda</label>
-            <select name="tipo_busqueda" class="form-select">
-                <option value="dia">Día</option>
-                <option value="mes">Mes</option>
-            </select>
+    {{ form.csrf_token }}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-            <input type="text" name="texto_busqueda" placeholder="Número de Día o Mes" class="form-control w-50 mt-2" required>
+    <label>Buscar ventas por fecha</label>
+    <input type="date" name="fecha_busqueda" class="form-control w-50 mt-2" required>
 
-            <button type="submit" class="btn mt-2">Buscar</button>
-        </form>
+    <button type="submit" class="btn mt-2">Buscar</button>
+</form>
 
         {% if pedidos %}
             <h3 class="mt-3">Resultados de la búsqueda</h3>
